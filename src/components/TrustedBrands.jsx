@@ -30,6 +30,8 @@ const ROW_ONE = [
   { src: '/brand-logos/00-zo-house.svg',   alt: 'Zo House' },
   { src: '/brand-logos/else-play.webp',    alt: 'else/play',   s: 1.05 },
   { src: '/brand-logos/the-climate-guys.webp', alt: 'The Climate Guys', s: 1.9 },
+  { src: '/brand-logos/infinity.svg',      alt: 'Infinity',    s: 1.15 },
+  { src: '/brand-logos/project-x.svg',     alt: 'Project X',   s: 0.85, label: 'Project X' },
 ]
 
 const ROW_TWO = [
@@ -48,6 +50,7 @@ const ROW_TWO = [
   { src: '/brand-logos/xcast.svg',                       alt: 'XCast', label: 'XCast' },
   { src: '/brand-logos/indian-angel-network.webp',      alt: 'Indian Angel Network', s: 1.6 },
   { src: '/brand-logos/know-shubhangi.webp',            alt: 'knowShubhangi', s: 0.85 },
+  { src: '/brand-logos/pixelup-labs.webp',              alt: 'Pixelup Labs', s: 1.15 },
 ]
 
 function LogoGroup({ logos, hidden }) {
