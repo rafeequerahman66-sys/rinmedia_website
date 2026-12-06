@@ -20,6 +20,8 @@ const TWEET_IDS = [
   '2067637330090119333', // @kalamazooooo
   '2034223703765008801', // @BuildOnNodeOps
   '2091895807523885524', // @prathadox
+  '2129244289729540137', // @dakshpixelup
+  '2127353274747797575', // @vcatsindia
 ]
 
 // Split across two rows that scroll in opposite directions
