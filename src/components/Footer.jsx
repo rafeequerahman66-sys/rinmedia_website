@@ -66,7 +66,7 @@ export default function Footer() {
               <span>Rin Media</span>
             </div>
             <p className="rin-footer__blurb">
-              Video and photo production for startups, founders and tech
+              Media house for startups, founders and tech
               communities, based in Bangalore.
             </p>
             <div className="rin-footer__contact">
