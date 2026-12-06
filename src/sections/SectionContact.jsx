@@ -2,11 +2,10 @@ export default function SectionContact() {
   return (
     <section id="contact" className="rin-contact">
       <div className="rin-contact__glow" aria-hidden />
-      <div className="rin-contact__inner" data-reveal>
-        <p className="rin-eyebrow">Get in touch</p>
-        <h2 className="rin-h2 rin-contact__h2">Let's bring your story to life.</h2>
+      <div className="rin-contact__inner">
+        <h2 className="rin-h2 rin-contact__h2">Tell us what you’re launching</h2>
         <p className="rin-body rin-contact__sub">
-          Tell us what you're building. We'll show you how to make people watch.
+          Book a 30-minute call or email us. We’ll suggest how to cover it and what it would take.
         </p>
         <div className="rin-contact__ctas">
           <a
@@ -15,7 +14,7 @@ export default function SectionContact() {
             target="_blank"
             rel="noreferrer"
           >
-            Book a call ↗
+            Book a call
           </a>
           <a className="rin-btn rin-btn--outline" href="mailto:rinmedia.xyz@gmail.com">
             rinmedia.xyz@gmail.com

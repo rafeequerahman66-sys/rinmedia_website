@@ -6,7 +6,19 @@ export default function SiteLoader() {
   const [flashing, setFlashing] = useState(false)
   const [done, setDone] = useState(false)
 
+  // While the intro plays, the page behind it can't be tabbed into.
   useEffect(() => {
+    const page = document.querySelectorAll('.rin-nav-wrap, main, footer')
+    page.forEach((el) => { el.inert = !done })
+    return () => page.forEach((el) => { el.inert = false })
+  }, [done])
+
+  useEffect(() => {
+    // Visitors who asked for less motion skip the intro entirely.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDone(true)
+      return
+    }
     let raf
     let start = null
     const total = 2900 // ms — ~3s reel-intro cadence
@@ -48,7 +60,7 @@ export default function SiteLoader() {
   }
 
   return (
-    <div className={`rin-loader ${done ? 'rin-loader--done' : ''}`} aria-hidden={done}>
+    <div className={`rin-loader ${done ? 'rin-loader--done' : ''}`} aria-hidden="true">
       <div className="rin-loader__grain" aria-hidden />
       <div className="rin-loader__glow" aria-hidden />
 

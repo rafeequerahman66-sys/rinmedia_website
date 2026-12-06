@@ -63,9 +63,9 @@ export default function SectionHero() {
             target="_blank"
             rel="noreferrer"
           >
-            Book a Meeting
+            Book a call
           </a>
-          <a className="rin-btn rin-btn--outline" href="#works">View Our Work</a>
+          <a className="rin-btn rin-btn--outline" href="#works">See our work</a>
         </motion.div>
 
         <motion.div
@@ -74,7 +74,7 @@ export default function SectionHero() {
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.7 }}
           style={{ width: '100%', textAlign: 'center' }}
         >
-          <p className="rin-eyebrow rin-logos__eyebrow">Trusted by amazing brands</p>
+          <p className="rin-eyebrow rin-logos__eyebrow">Brands we’ve worked with</p>
           <TrustedBrands />
         </motion.div>
       </div>

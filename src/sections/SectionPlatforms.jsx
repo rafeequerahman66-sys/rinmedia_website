@@ -61,33 +61,25 @@ export default function SectionPlatforms() {
   return (
     <section id="platforms" className="rin-section rin-plat">
       <div className="rin-plat__inner">
-        <p className="rin-eyebrow" data-reveal>Everywhere your audience is</p>
-
         <h2 className="rin-h2 rin-plat__title">
-          <span className="rin-plat__line" data-reveal>
-            One production. Every <em>platform.</em>
+          <span className="rin-plat__line">
+            One shoot, cut for every platform
           </span>
         </h2>
 
-        <p className="rin-plat__sub" data-reveal style={{ transitionDelay: '80ms' }}>
-          A single creative engine, tuned to how people actually watch on each channel —
-          built for founders, VCs and tech teams who need to show up sharp, not everywhere
-          for the sake of it.
+        <p className="rin-plat__sub">
+          We edit each shoot into the formats each channel needs: long-form for
+          YouTube, vertical for Instagram and TikTok, and short clips for X and LinkedIn.
         </p>
 
-        <div className="rin-plat__panel" data-reveal style={{ transitionDelay: '140ms' }}>
+        <div className="rin-plat__panel">
           <ul className="rin-plat__grid">
             {PLATFORMS.map((p, i) => (
               <li key={p.name}>
-                <button
-                  type="button"
-                  className="rin-plat__tile"
-                  aria-label={p.name}
-                  style={{ '--tile-delay': `${i * 0.4}s` }}
-                >
+                <div className="rin-plat__tile" style={{ '--tile-delay': `${i * 0.4}s` }}>
                   <span className="rin-plat__mark" aria-hidden>{p.mark}</span>
                   <span className="rin-plat__label">{p.name}</span>
-                </button>
+                </div>
               </li>
             ))}
           </ul>

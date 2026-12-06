@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { Tweet } from 'react-tweet'
+import PauseButton from '../components/PauseButton'
 
 const TWEET_IDS = [
   '2064352315453386874', // @kalamazooooo
@@ -36,7 +38,9 @@ function MarqueeRow({ ids, direction }) {
     <div className="rin-tweet-row">
       <div className={`rin-tweet-row__track rin-tweet-row__track--${direction}`}>
         {doubled.map((id, i) => (
-          <div className="rin-tweet" key={`${id}-${i}`} aria-hidden={i >= ids.length}>
+          // The second copy only exists to make the loop seamless: inert keeps
+          // its links out of the tab order and away from screen readers.
+          <div className="rin-tweet" key={`${id}-${i}`} inert={i >= ids.length || undefined}>
             <Tweet id={id} />
           </div>
         ))}
@@ -46,15 +50,19 @@ function MarqueeRow({ ids, direction }) {
 }
 
 export default function SectionTestimonials() {
+  const [paused, setPaused] = useState(false)
   return (
     <section id="testimonials" className="rin-section">
-      <div style={{ textAlign: 'center', marginBottom: '4rem' }} data-reveal>
-        <h2 className="rin-h2">Our Works</h2>
+      <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
+        <h2 className="rin-h2">What clients posted</h2>
       </div>
 
-      <div className="rin-tweet-marquee">
+      <div className={`rin-tweet-marquee${paused ? ' is-paused' : ''}`}>
         <MarqueeRow ids={ROW_TOP} direction="right" />
         <MarqueeRow ids={ROW_BOTTOM} direction="left" />
+      </div>
+      <div className="rin-pause-wrap">
+        <PauseButton paused={paused} onToggle={() => setPaused(p => !p)} what="scrolling posts" />
       </div>
     </section>
   )

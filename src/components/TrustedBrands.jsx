@@ -10,6 +10,9 @@
  * need nudging so every brand reads at the same visual weight.
  */
 
+import { useState } from 'react'
+import PauseButton from './PauseButton'
+
 const ROW_ONE = [
   { src: '/brand-logos/nodeops.webp',      alt: 'NodeOps' },
   { src: '/brand-logos/p2p.webp',          alt: 'P2P.me',      s: 0.95 },
@@ -79,10 +82,16 @@ function LogoRow({ logos, reverse }) {
 }
 
 export default function TrustedBrands() {
+  const [paused, setPaused] = useState(false)
   return (
-    <div className="rin-logos" role="region" aria-label="Brands we have worked with">
-      <LogoRow logos={ROW_ONE} />
-      <LogoRow logos={ROW_TWO} reverse />
-    </div>
+    <>
+      <div className={`rin-logos${paused ? ' is-paused' : ''}`} role="region" aria-label="Brands we have worked with">
+        <LogoRow logos={ROW_ONE} />
+        <LogoRow logos={ROW_TWO} reverse />
+      </div>
+      <div className="rin-pause-wrap rin-pause-wrap--tight">
+        <PauseButton paused={paused} onToggle={() => setPaused(p => !p)} what="scrolling logos" />
+      </div>
+    </>
   )
 }

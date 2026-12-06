@@ -41,7 +41,7 @@ function StatItem({ stat }) {
   }, [stat.value])
 
   return (
-    <div className="rin-stat" ref={ref} data-reveal>
+    <div className="rin-stat" ref={ref}>
       <span className="rin-stat__num">{n}{stat.suffix}</span>
       <span className="rin-stat__label">{stat.label}</span>
     </div>

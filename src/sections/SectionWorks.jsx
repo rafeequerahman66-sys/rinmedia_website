@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import PauseButton from '../components/PauseButton'
+
 const ITEMS = [
   { src: '/images/trust/Nova Residency - Launch day (14).jpg',  alt: 'Nova Residency — launch day' },
   { src: '/images/trust/demo day.JPG',                          alt: 'Demo day at Zo House' },
@@ -44,31 +47,38 @@ function MarqueeRow({ items, direction, duration }) {
         className={`rin-works-row__track rin-works-row__track--${direction}`}
         style={duration ? { animationDuration: `${duration}s` } : undefined}
       >
-        {doubled.map((item, i) => (
-          <div className="rin-works-card" key={`${item.src}-${i}`} aria-hidden={i >= items.length}>
-            <img src={item.src} alt={item.alt} loading="lazy" decoding="async" draggable="false" />
-          </div>
-        ))}
+        {doubled.map((item, i) => {
+          const copy = i >= items.length
+          return (
+            <div className="rin-works-card" key={`${item.src}-${i}`} inert={copy || undefined}>
+              <img src={item.src} alt={copy ? '' : item.alt} loading="lazy" decoding="async" draggable="false" />
+            </div>
+          )
+        })}
       </div>
     </div>
   )
 }
 
 export default function SectionWorks() {
+  const [paused, setPaused] = useState(false)
   return (
     <section id="works" className="rin-section rin-section--narrow">
-      <div className="rin-works__head" data-reveal>
-        <p className="rin-eyebrow" style={{ marginBottom: '1rem' }}>Our work</p>
-        <h2 className="rin-h2">Snaps from our beautiful works</h2>
+      <div className="rin-works__head">
+        <h2 className="rin-h2">From the events we’ve covered</h2>
         <p className="rin-body">
-          We help our clients grow their bottom line with clear and cinematic storytelling.
+          Launch days, hackathons, demo days and founder dinners for Monad, Bybit,
+          Zo House, Nova Residency and others.
         </p>
       </div>
 
-      <div className="rin-works-marquee">
+      <div className={`rin-works-marquee${paused ? ' is-paused' : ''}`}>
         <MarqueeRow items={ROW_1} direction="right" duration={32} />
         <MarqueeRow items={ROW_2} direction="left" duration={37} />
         <MarqueeRow items={ROW_3} direction="right" duration={42} />
+      </div>
+      <div className="rin-pause-wrap">
+        <PauseButton paused={paused} onToggle={() => setPaused(p => !p)} what="scrolling photos" />
       </div>
     </section>
   )

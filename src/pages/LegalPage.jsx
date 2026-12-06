@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import Footer from '../components/Footer'
-import SmoothCursor from '../components/SmoothCursor'
 
 const slug = (s) =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
@@ -32,7 +31,6 @@ export default function LegalPage({ doc }) {
 
   return (
     <div className="rin-legal-root" style={{ background: 'var(--bg)', color: 'var(--text-1)', fontFamily: 'var(--font-body)' }}>
-      <SmoothCursor />
 
       <header className="rin-legal__nav">
         <a className="rin-legal__brand" href="/" aria-label="Rin Media — home">

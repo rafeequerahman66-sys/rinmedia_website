@@ -1,8 +1,8 @@
 const COMPANY = [
-  { label: 'About', href: '/#how' },
+  { label: 'Process', href: '/#how' },
   { label: 'Services', href: '/#capabilities' },
   { label: 'Portfolio', href: '/#works' },
-  { label: 'Pricing', href: '/#subscription' },
+  { label: 'Subscription', href: '/#subscription' },
   { label: 'Contact', href: '/#contact' },
 ]
 
@@ -45,7 +45,7 @@ const SOCIAL = [
       </svg>
     ),
   },
-  {
+  YOUTUBE_URL !== '#' && {
     label: 'YouTube', href: YOUTUBE_URL,
     icon: (
       <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden>
@@ -53,7 +53,7 @@ const SOCIAL = [
       </svg>
     ),
   },
-]
+].filter(Boolean)
 
 export default function Footer() {
   return (
@@ -66,8 +66,8 @@ export default function Footer() {
               <span>Rin Media</span>
             </div>
             <p className="rin-footer__blurb">
-              A creative production studio turning ideas into content that performs —
-              across every platform your audience is on.
+              Video and photo production for startups, founders and tech
+              communities, based in Bangalore.
             </p>
             <div className="rin-footer__contact">
               <a className="rin-footer__mail" href="mailto:rinmedia.xyz@gmail.com" data-native>
