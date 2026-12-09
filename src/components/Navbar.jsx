@@ -2,11 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 
 const NAV_ITEMS = [
-  { label: 'Process', id: 'how' },
   { label: 'Services', id: 'capabilities' },
-  { label: 'Portfolio', id: 'works' },
-  { label: 'Subscription', id: 'subscription' },
+  { label: 'Our work', id: 'works' },
+  { label: 'Subscription', id: 'how' },
+  { label: 'Case studies', href: '/work' },
 ]
+const CALENDLY = 'https://calendly.com/rafeequerahman66/30min'
+// In-page items scroll smoothly; page links ("/work") go through the router
+const itemHref = (it) => it.href ?? `#${it.id}`
 
 export default function Navbar({ lenisRef }) {
   const [scrolled, setScrolled] = useState(false)
@@ -81,14 +84,14 @@ export default function Navbar({ lenisRef }) {
           </a>
 
           <div className="rin-nav__links">
-            {NAV_ITEMS.map(({ label, id }) => (
-              <a key={id} className="rin-nav__link" href={`#${id}`} onClick={(e) => scrollTo(id, e)}>
-                {label}
+            {NAV_ITEMS.map((it) => (
+              <a key={it.label} className="rin-nav__link" href={itemHref(it)} onClick={it.id ? (e) => scrollTo(it.id, e) : undefined}>
+                {it.label}
               </a>
             ))}
           </div>
 
-          <a className="rin-nav__cta" href="#contact" onClick={(e) => scrollTo('contact', e)}>Contact us</a>
+          <a className="rin-nav__cta" href={CALENDLY} target="_blank" rel="noreferrer">Book a call</a>
 
           <button
             ref={burgerRef}
@@ -123,7 +126,7 @@ export default function Navbar({ lenisRef }) {
               position: 'fixed',
               inset: 0,
               zIndex: 999,
-              background: 'rgba(8, 12, 5, 0.96)',
+              background: 'rgba(0, 0, 0, 0.96)',
               backdropFilter: 'blur(24px)',
               WebkitBackdropFilter: 'blur(24px)',
               display: 'flex',
@@ -134,40 +137,42 @@ export default function Navbar({ lenisRef }) {
               padding: '2rem',
             }}
           >
-            {NAV_ITEMS.map(({ label, id }, i) => (
+            {NAV_ITEMS.map((it, i) => (
               <motion.a
-                key={id}
-                href={`#${id}`}
+                key={it.label}
+                href={itemHref(it)}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: 0.08 + i * 0.06 }}
-                onClick={(e) => scrollTo(id, e)}
+                onClick={it.id ? (e) => scrollTo(it.id, e) : () => setOpen(false)}
                 style={{
                   textDecoration: 'none',
                   background: 'none',
                   border: 'none',
                   color: '#fff',
                   fontSize: 'clamp(2rem, 8vw, 3rem)',
-                  fontFamily: 'Clash Display, sans-serif',
+                  fontFamily: 'var(--font-display)',
                   fontWeight: 600,
                   letterSpacing: '-0.02em',
                   cursor: 'pointer',
                   padding: '0.5rem 1rem',
                 }}
               >
-                {label}
+                {it.label}
               </motion.a>
             ))}
             <motion.a
-              href="#contact"
+              href={CALENDLY}
+              target="_blank"
+              rel="noreferrer"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.08 + NAV_ITEMS.length * 0.06 }}
-              onClick={(e) => scrollTo('contact', e)}
+              onClick={() => setOpen(false)}
               className="rin-btn rin-btn--lime"
               style={{ marginTop: '1rem' }}
             >
-              Contact us
+              Book a call
             </motion.a>
           </motion.div>
         )}

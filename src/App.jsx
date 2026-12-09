@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import HomePage from './HomePage'
 import LegalPage from './pages/LegalPage'
 import { LEGAL_DOCS } from './pages/legalContent'
+import CaseStudyPage, { CaseStudyIndex } from './pages/CaseStudyPage'
+import { CASE_BY_PATH } from './pages/caseStudies'
 
 // Minimal built-in router (no dependency). Vercel already rewrites
 // every path to index.html, so these client routes resolve on refresh too.
@@ -50,5 +52,9 @@ export default function App() {
 
   const doc = LEGAL_DOCS[path]
   if (doc) return <LegalPage doc={doc} />
+  const clean = path.replace(/\/+$/, '')
+  if (clean === '/work') return <CaseStudyIndex />
+  const cs = CASE_BY_PATH[clean]
+  if (cs) return <CaseStudyPage cs={cs} />
   return <HomePage />
 }

@@ -1,0 +1,8 @@
+<svg width="300" height="70" viewBox="0 0 300 70" xmlns="http://www.w3.org/2000/svg">
+  <path fill="#1E9BF0" fill-rule="evenodd" d="
+    M8 62 L8 30 L50 12 L50 62 Z
+    M20 62 L20 46 Q20 44 22 44 L28 44 Q30 44 30 46 L30 62 Z
+    M35 39 Q35 37 37 37 L44 37 Q46 37 46 39 L46 47 Q46 49 44 49 L37 49 Q35 49 35 47 Z
+  " />
+  <text x="66" y="47" font-family="'General Sans', 'Segoe UI', sans-serif" font-weight="700" font-size="34" letter-spacing="-0.5" fill="#fff">Easy Broker</text>
+</svg>

@@ -2,6 +2,7 @@ const COMPANY = [
   { label: 'Process', href: '/#how' },
   { label: 'Services', href: '/#capabilities' },
   { label: 'Portfolio', href: '/#works' },
+  { label: 'Case studies', href: '/work' },
   { label: 'Subscription', href: '/#subscription' },
   { label: 'Contact', href: '/#contact' },
 ]

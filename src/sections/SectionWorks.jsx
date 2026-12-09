@@ -5,8 +5,8 @@ const ITEMS = [
   { src: '/images/trust/Nova Residency - Launch day (14).jpg',  alt: 'Nova Residency — launch day' },
   { src: '/images/trust/demo day.JPG',                          alt: 'Demo day at Zo House' },
   { src: '/images/trust/OCU_0778.JPG',                          alt: 'Speaker at a Rin Media event' },
-  { src: '/images/trust/DSC05073.jpg',                          alt: 'Monad Blitz group photo' },
-  { src: '/images/trust/DSC06731.jpg',                          alt: 'ByBit catering' },
+  { src: '/images/trust/DSC05073.jpg',                          alt: 'Bybit-branded burgers at an event' },
+  { src: '/images/trust/DSC06731.jpg',                          alt: 'Monad Blitz group photo' },
   { src: '/images/trust/cai-breakout-discussion.jpg',           alt: 'Consumer AI Breakout — candid discussion' },
   { src: '/images/trust/cai-breakout-speaker.jpg',              alt: 'Consumer AI Breakout — speaker' },
   { src: '/images/trust/cai-breakout-listener.jpg',             alt: 'Consumer AI Breakout — engaged audience' },
@@ -70,6 +70,7 @@ export default function SectionWorks() {
           Launch days, hackathons, demo days and founder dinners for Monad, Bybit,
           Zo House, Nova Residency and others.
         </p>
+        <a className="rin-btn rin-btn--outline rin-works__cta" href="/work">Read the case studies</a>
       </div>
 
       <div className={`rin-works-marquee${paused ? ' is-paused' : ''}`}>
