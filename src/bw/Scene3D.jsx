@@ -174,7 +174,7 @@ function Mascot({ progressRef, variant }) {
         // Keep the chair's own wood and canvas colours, with a faint lime glow
         o.material = o.material.clone()
         o.material.emissive = BLUE.clone()
-        o.material.emissiveIntensity = 0.9
+        o.material.emissiveIntensity = 0.6
       }
     })
     addDirectorLabel(m)
@@ -213,9 +213,9 @@ function Mascot({ progressRef, variant }) {
   return (
     <group ref={ref}>
       <primitive object={model} />
-      <pointLight color={BLUE} intensity={30} distance={7} position={[0, 0.6, 1.4]} />
+      <pointLight color={BLUE} intensity={20} distance={7} position={[0, 0.6, 1.4]} />
       <sprite scale={[4.5, 4.5, 1]} position={[0, 0, -0.6]}>
-        <spriteMaterial map={glow} color={BLUE} transparent opacity={0.55}
+        <spriteMaterial map={glow} color={BLUE} transparent opacity={0.35}
           blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
       </sprite>
     </group>
@@ -251,8 +251,8 @@ function drawScreen(ctx, w, h, words, squash, tone) {
   if (tone === 'purple') {
     // Hot spot low in the middle, where the mascot hovers
     const r = ctx.createRadialGradient(w / 2, h * 0.82, 0, w / 2, h * 0.82, w * 0.22)
-    r.addColorStop(0, 'rgba(225,255,140,0.5)')
-    r.addColorStop(0.4, 'rgba(171,209,115,0.35)')
+    r.addColorStop(0, 'rgba(225,255,140,0.32)')
+    r.addColorStop(0.4, 'rgba(171,209,115,0.22)')
     r.addColorStop(1, 'rgba(171,209,115,0)')
     ctx.fillStyle = r
     ctx.fillRect(0, 0, w, h)
