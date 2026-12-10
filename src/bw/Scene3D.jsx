@@ -99,6 +99,67 @@ const MASCOT_KEYS = [
   [0.84, [0, 1.6, -31.5]], [1, [0, 1.5, -30.4]],
 ]
 
+// "DIRECTOR" printed on the chair's canvas backrest, front and back.
+// The backrest is the higher of the two canvas panels (Material.001); the seat is the lower one.
+function addDirectorLabel(chair) {
+  chair.updateMatrixWorld(true)
+  const panels = []
+  chair.traverse((o) => { if (o.isMesh && o.material?.name === 'Material.001') panels.push(new THREE.Box3().setFromObject(o)) })
+  if (!panels.length) return
+  const back = panels.reduce((a, b) => (b.max.y > a.max.y ? b : a))
+  const size = back.getSize(new THREE.Vector3())
+  const center = back.getCenter(new THREE.Vector3())
+  // The panel is thinnest along its facing axis; its long side runs across it
+  const facingX = size.x < size.z
+  const width = facingX ? size.z : size.x
+  const depth = facingX ? size.x : size.z
+
+  const c = document.createElement('canvas')
+  c.width = 1024; c.height = 256
+  const FONT = '400 120px "Krona One", "Arial Black", sans-serif'
+  const draw = () => {
+    const g = c.getContext('2d')
+    g.setTransform(1, 0, 0, 1, 0, 0)
+    g.clearRect(0, 0, c.width, c.height)
+    g.fillStyle = '#0a0a0a'
+    g.textAlign = 'center'; g.textBaseline = 'middle'
+    g.font = FONT
+    const label = 'DIRECTOR'
+    // Letter-spaced by hand: canvas letterSpacing is not in every browser yet
+    const spacing = 14
+    const widths = [...label].map((ch) => g.measureText(ch).width)
+    const total = widths.reduce((a, b) => a + b, 0) + spacing * (label.length - 1)
+    const fit = Math.min(1, (c.width * 0.92) / total)
+    g.setTransform(fit, 0, 0, 1, c.width / 2 - (total * fit) / 2, 0)
+    let x = 0
+    ;[...label].forEach((ch, k) => { g.fillText(ch, x + widths[k] / 2, c.height / 2 + 6); x += widths[k] + spacing })
+  }
+  draw()
+  const tex = new THREE.CanvasTexture(c)
+  tex.colorSpace = THREE.SRGBColorSpace
+  tex.anisotropy = 8
+  // The display font may still be loading: redraw once it is in
+  document.fonts?.load(FONT).then(() => { draw(); tex.needsUpdate = true }).catch(() => {})
+
+  const w = width * 0.82
+  const geo = new THREE.PlaneGeometry(w, w / 4)
+  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -4 })
+  // One label on each face of the backrest, each reading left to right from its own side
+  ;[1, -1].forEach((side) => {
+    const label3d = new THREE.Mesh(geo, mat)
+    label3d.position.copy(center)
+    if (facingX) {
+      label3d.position.x += side * (depth / 2 + 0.002 * width)
+      label3d.rotation.y = side * Math.PI / 2
+    } else {
+      label3d.position.z += side * (depth / 2 + 0.002 * width)
+      label3d.rotation.y = side > 0 ? 0 : Math.PI
+    }
+    label3d.renderOrder = 2
+    chair.add(label3d)
+  })
+}
+
 // ---------- Mascot: a director's chair, lit by the lime corridor
 function Mascot({ progressRef, variant }) {
   const { scene } = useGLTF(MASCOT)
@@ -116,6 +177,7 @@ function Mascot({ progressRef, variant }) {
         o.material.emissiveIntensity = 0.9
       }
     })
+    addDirectorLabel(m)
     const box = new THREE.Box3().setFromObject(m)
     const size = box.getSize(new THREE.Vector3())
     const center = box.getCenter(new THREE.Vector3())
