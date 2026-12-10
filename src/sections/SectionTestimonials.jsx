@@ -24,6 +24,7 @@ const TWEET_IDS = [
   '2091895807523885524', // @prathadox
   '2129244289729540137', // @dakshpixelup
   '2127353274747797575', // @vcatsindia
+  '2130893034938335450', // @theboundlessvc
 ]
 
 // Split across two rows that scroll in opposite directions
