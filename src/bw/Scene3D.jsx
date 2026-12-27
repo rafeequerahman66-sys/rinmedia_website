@@ -1,4 +1,4 @@
-import { Component, Suspense, memo, useEffect, useMemo, useRef } from 'react'
+import { Component, Suspense, memo, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { useGLTF, MeshReflectorMaterial } from '@react-three/drei'
 import * as THREE from 'three'
@@ -6,13 +6,15 @@ import * as THREE from 'three'
 // Neon-corridor scene used twice on the homepage:
 //   variant="hero" — the scroll journey (camera flies down the corridor,
 //                    the camera mascot rises, purple screens flip headlines)
-//   variant="cta"  — the closing scene (a wall of blue screens)
+//   variant="cta"  — the closing scene (the showreel wall behind the call to action)
 // `progressRef.current` (0..1) drives everything, so the scene scrubs with scroll.
 
 // Rin lime, from the logo's square
 const BLUE = new THREE.Color('#abd173')
 const MASCOT = '/models/directors-chair.glb'
 useGLTF.preload(MASCOT)
+// The showreel wall on the hero and closing screens, made by scripts/build-showreel.mjs
+const REEL = '/videos/showreel-v1'
 // The chair's seat faces -x in the file: turn it to a three-quarter view toward the camera
 const FACE = Math.PI / 2 - 0.45
 
@@ -231,7 +233,25 @@ const WORDS = [
 ]
 const CYCLE = 2.8 // seconds per pair
 
-function drawScreen(ctx, w, h, words, squash, tone) {
+function drawWords(ctx, w, h, words, squash) {
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillStyle = '#fff'
+  ctx.shadowColor = 'rgba(0,0,0,0.75)'
+  ctx.shadowBlur = h * 0.03
+  ctx.font = `${h * 0.13}px Anton, Impact, sans-serif`
+  ctx.fillText('WE HELP YOU', w / 2, h * 0.14, w * 0.6)
+  if (squash <= 0.01) return
+  ctx.save()
+  ctx.translate(w / 2, h * 0.6)
+  ctx.scale(1, squash)
+  ctx.font = `${h * 0.3}px Anton, Impact, sans-serif`
+  ctx.fillText(words[0], 0, -h * 0.16, w * 0.62)
+  ctx.fillText(words[1], 0, h * 0.16, w * 0.62)
+  ctx.restore()
+}
+
+function drawScreen(ctx, w, h, tone) {
   // Base colour runs left to right, darker at the bottom, like a lit LED wall
   const g = ctx.createLinearGradient(0, 0, w, 0)
   if (tone === 'purple') {
@@ -257,23 +277,6 @@ function drawScreen(ctx, w, h, words, squash, tone) {
     ctx.fillStyle = r
     ctx.fillRect(0, 0, w, h)
   }
-  if (!words) return
-
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
-  ctx.fillStyle = '#fff'
-  ctx.shadowColor = 'rgba(255,255,255,0.95)'
-  ctx.shadowBlur = h * 0.03
-  ctx.font = `${h * 0.13}px Anton, Impact, sans-serif`
-  ctx.fillText('WE HELP YOU', w / 2, h * 0.14, w * 0.6)
-  if (squash <= 0.01) return
-  ctx.save()
-  ctx.translate(w / 2, h * 0.6)
-  ctx.scale(1, squash)
-  ctx.font = `${h * 0.3}px Anton, Impact, sans-serif`
-  ctx.fillText(words[0], 0, -h * 0.16, w * 0.62)
-  ctx.fillText(words[1], 0, h * 0.16, w * 0.62)
-  ctx.restore()
 }
 
 // Squash factor for the big words over one cycle: open, hold, close, blank
@@ -284,35 +287,86 @@ function flip(f) {
   return 0
 }
 
+// The closing screens stay dimmed so the white call to action reads over the showreel
+const CTA_DIM = new THREE.Color().setScalar(0.3)
 const PANEL_W = 3.3
 const PANEL_H = 6
 
-function Screens({ progressRef, variant }) {
+// The showreel: a still first, then the looping video once it plays. The file is only
+// fetched when the visitor starts scrolling, and it stops whenever the screens are out of view.
+function useReel(playing, progressRef) {
+  const [texture, setTexture] = useState(null)
+  const video = useRef(null)
+  useEffect(() => {
+    let dead = false, videoTex = null
+    const posterTex = new THREE.TextureLoader().load(`${REEL}.jpg`, (t) => { if (!dead && !videoTex) setTexture(t) })
+    posterTex.colorSpace = THREE.SRGBColorSpace
+    const v = document.createElement('video')
+    v.muted = v.loop = v.playsInline = true
+    v.preload = 'none'
+    v.src = window.innerWidth < 768 ? `${REEL}-sm.mp4` : `${REEL}.mp4`
+    v.addEventListener('playing', () => {
+      if (dead) return
+      videoTex = new THREE.VideoTexture(v)
+      videoTex.colorSpace = THREE.SRGBColorSpace
+      setTexture(videoTex)
+    }, { once: true })
+    video.current = v
+    return () => {
+      dead = true
+      v.pause(); v.removeAttribute('src'); v.load()
+      video.current = null
+      posterTex.dispose(); videoTex?.dispose()
+    }
+  }, [])
+
+  const wants = useRef(false)
+  useFrame(() => {
+    const v = video.current
+    if (!v) return
+    const p = progressRef.current
+    if (p > 0.03 && v.preload === 'none' && playing) { v.preload = 'auto'; v.load() }
+    const want = playing && p > 0.34
+    if (want === wants.current) return
+    wants.current = want
+    // Autoplay can be refused (low-power mode): the still stays up
+    if (want) v.play().catch(() => {})
+    else v.pause()
+  })
+  // The render loop stops when the scene leaves the screen, so stop the video from here too
+  useEffect(() => () => { wants.current = false; video.current?.pause() }, [playing])
+  return texture
+}
+
+function Screens({ progressRef, variant, playing }) {
   const hero = variant === 'hero'
   const tone = hero ? 'purple' : 'blue'
   const count = 3
-  const { canvas, ctx, texture } = useMemo(() => {
+  // Two layers: the lit wall, and the words that sit over it (and over the showreel)
+  const [wall, text] = useMemo(() => [0, 1].map(() => {
     const canvas = document.createElement('canvas')
     canvas.width = 2048
     // Each panel's slice keeps the panel's own aspect ratio, so text isn't stretched
     canvas.height = Math.round((2048 / count) * (PANEL_H / PANEL_W))
-    const ctx = canvas.getContext('2d')
     const texture = new THREE.CanvasTexture(canvas)
     texture.colorSpace = THREE.SRGBColorSpace
     texture.anisotropy = 4
-    return { canvas, ctx, texture }
-  }, [])
+    return { ctx: canvas.getContext('2d'), w: canvas.width, h: canvas.height, texture }
+  }), [])
+  const reelMats = useRef([])
+  const textMats = useRef([])
+  const reel = useReel(playing, progressRef)
   const group = useRef()
   const mats = useRef([])
   const last = useRef('')
   const glowRef = useRef()
 
   useEffect(() => {
-    drawScreen(ctx, canvas.width, canvas.height, hero ? WORDS[0] : null, 1, tone)
-    texture.needsUpdate = true
-    // Redraw once the condensed font has loaded
+    drawScreen(wall.ctx, wall.w, wall.h, tone)
+    wall.texture.needsUpdate = true
+    // Redraw the words once the condensed font has loaded
     document.fonts?.load('100px Anton').then(() => { last.current = '' })
-  }, [ctx, canvas, texture, tone, hero])
+  }, [wall, tone])
 
   useFrame(({ clock }) => {
     if (hero) {
@@ -325,30 +379,24 @@ function Screens({ progressRef, variant }) {
         m.opacity = i >= count ? show * 0.9 * lit : show
         if (i < count) m.color.setScalar(lit)
       })
+      // The showreel powers on with the wall, then dims a little behind the words
+      const words = range(p, 0.64, 0.67)
+      reelMats.current.forEach((m) => { if (m) { m.opacity = show; m.color.setScalar(ease(range(p, 0.4, 0.5)) * (1 - 0.45 * words)) } })
+      textMats.current.forEach((m) => { if (m) m.opacity = words })
       if (glowRef.current) glowRef.current.opacity = 0.5 * show * lit * lit
       if (group.current) group.current.visible = show > 0.001
       if (show <= 0) return
-      if (p < 0.64) {
-        if (last.current !== 'blank') {
-          last.current = 'blank'
-          drawScreen(ctx, canvas.width, canvas.height, null, 1, tone)
-          texture.needsUpdate = true
-        }
-        return
-      }
+      if (words <= 0) return
       const t = clock.getElapsedTime() / CYCLE
       const idx = Math.floor(t) % WORDS.length
       const sq = flip(t % 1)
       const key = `${idx}:${sq.toFixed(2)}`
       if (key !== last.current) {
         last.current = key
-        drawScreen(ctx, canvas.width, canvas.height, WORDS[idx], sq, tone)
-        texture.needsUpdate = true
+        text.ctx.clearRect(0, 0, text.w, text.h)
+        drawWords(text.ctx, text.w, text.h, WORDS[idx], sq)
+        text.texture.needsUpdate = true
       }
-    } else if (last.current === '') {
-      last.current = 'drawn'
-      drawScreen(ctx, canvas.width, canvas.height, null, 1, tone)
-      texture.needsUpdate = true
     }
   })
 
@@ -376,9 +424,21 @@ function Screens({ progressRef, variant }) {
                 ref={(m) => (mats.current[count + i] = m)} />
             </mesh>
             <mesh geometry={geo}>
-              <meshBasicMaterial ref={(m) => (mats.current[i] = m)} map={texture} transparent
+              <meshBasicMaterial ref={(m) => (mats.current[i] = m)} map={wall.texture} transparent color={hero ? '#fff' : CTA_DIM}
                 opacity={hero ? 0 : 1} toneMapped={false} />
             </mesh>
+            {reel && (
+              <mesh geometry={geo} position-z={0.01}>
+                <meshBasicMaterial ref={(m) => (reelMats.current[i] = m)} map={reel} transparent
+                  opacity={hero ? 0 : 1} color={hero ? '#fff' : CTA_DIM} toneMapped={false} />
+              </mesh>
+            )}
+            {hero && (
+              <mesh geometry={geo} position-z={0.02}>
+                <meshBasicMaterial ref={(m) => (textMats.current[i] = m)} map={text.texture} transparent opacity={0}
+                  depthWrite={false} toneMapped={false} />
+              </mesh>
+            )}
           </group>
         )
       })}
@@ -425,7 +485,7 @@ function hasWebGL() {
   } catch { return false }
 }
 
-function Scene3D({ progressRef, variant = 'hero', active = true }) {
+function Scene3D({ progressRef, variant = 'hero', active = true, playing = active }) {
   const fallback = <div className={`bw-scene-fallback bw-scene-fallback--${variant}`} aria-hidden />
   if (!hasWebGL()) return fallback
   return (
@@ -451,7 +511,7 @@ function Scene3D({ progressRef, variant = 'hero', active = true }) {
             <Mascot progressRef={progressRef} variant={variant} />
           </Suspense>
         </GLBoundary>
-        <Screens progressRef={progressRef} variant={variant} />
+        <Screens progressRef={progressRef} variant={variant} playing={playing} />
         <Rig progressRef={progressRef} variant={variant} />
       </Canvas>
     </GLBoundary>

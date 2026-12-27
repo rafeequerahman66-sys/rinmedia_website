@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Scene3D from './Scene3D'
+import PauseButton from '../components/PauseButton'
 
 // Scroll-driven 3D opening. The section is tall; its stage sticks to the
 // viewport while scroll progress (0..1) flies the camera down the corridor
@@ -40,6 +41,7 @@ export default function HeroJourney() {
   const progressRef = useRef(reduced ? 0.58 : 0)
   const [p, setP] = useState(progressRef.current)
   const [inView, setInView] = useState(true)
+  const [reelPaused, setReelPaused] = useState(false)
 
   useEffect(() => {
     if (reduced) { progressRef.current = 0.58; setP(0.58); return }
@@ -67,7 +69,7 @@ export default function HeroJourney() {
   return (
     <section id="hero" ref={sectionRef} className={`bw-journey${reduced ? ' bw-journey--static' : ''}`}>
       <div className="bw-journey__stage">
-        <Scene3D progressRef={progressRef} variant="hero" active={inView} />
+        <Scene3D progressRef={progressRef} variant="hero" active={inView} playing={inView && !reduced && !reelPaused} />
 
         <div className="bw-journey__copy">
           {reduced ? (
@@ -101,6 +103,10 @@ export default function HeroJourney() {
             <span>Scroll down</span>
             <i />
           </div>
+        )}
+
+        {!reduced && p > 0.45 && (
+          <div className="bw-reel-pause"><PauseButton paused={reelPaused} onToggle={() => setReelPaused(v => !v)} what="showreel" /></div>
         )}
 
         <p className="bw-madein" style={{ opacity: reduced ? 1 : madeIn }}>Made with love in Bangalore</p>

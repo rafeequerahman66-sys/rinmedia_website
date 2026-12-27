@@ -3,6 +3,7 @@ import { ROW_ONE, ROW_TWO } from '../components/TrustedBrands'
 import { CASE_STUDIES } from '../pages/caseStudies'
 import Scene3D from './Scene3D'
 import { useReducedMotion } from './HeroJourney'
+import PauseButton from '../components/PauseButton'
 
 const CALENDLY = 'https://calendly.com/rafeequerahman66/30min'
 
@@ -382,7 +383,7 @@ export function Stats() {
   )
 }
 
-// ---------- Closing scene: a wall of blue screens
+// ---------- Closing scene: the showreel wall behind the call to action
 const Social = {
   x: <path d="M16.5 12.4 24 4h-2.3l-6.1 6.9L10.8 4H4l7.9 11.2L4 24h2.3l6.5-7.3 5.1 7.3H24zM7.1 5.7h2.9l10 14.7h-2.9z" />,
   ig: <><rect x="4" y="4" width="20" height="20" rx="6" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="14" cy="14" r="4.6" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="19.8" cy="8.3" r="1.3" /></>,
@@ -392,7 +393,9 @@ const Social = {
 function FinalCtaImpl() {
   const ref = useRef(null)
   const progressRef = useRef(0.5)
+  const reduced = useReducedMotion()
   const [inView, setInView] = useState(false)
+  const [reelPaused, setReelPaused] = useState(false)
   useEffect(() => {
     const el = ref.current
     const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { rootMargin: '200px' })
@@ -407,12 +410,15 @@ function FinalCtaImpl() {
   }, [])
   return (
     <section id="contact" ref={ref} className="bw-cta">
-      {inView ? <Scene3D progressRef={progressRef} variant="cta" active /> : <div className="bw-scene-fallback bw-scene-fallback--cta" aria-hidden />}
+      {inView ? <Scene3D progressRef={progressRef} variant="cta" active playing={!reduced && !reelPaused} /> : <div className="bw-scene-fallback bw-scene-fallback--cta" aria-hidden />}
       <div className="bw-cta__copy">
         <h2>Ready for your next launch?</h2>
         <p>Let’s make videos that people actually watch.</p>
-        <a className="bw-btn bw-btn--white" href={CALENDLY} target="_blank" rel="noreferrer">Book an intro call</a>
+        <a className="bw-btn" href={CALENDLY} target="_blank" rel="noreferrer">Book an intro call</a>
       </div>
+      {!reduced && (
+        <div className="bw-reel-pause"><PauseButton paused={reelPaused} onToggle={() => setReelPaused(v => !v)} what="showreel" /></div>
+      )}
       <div className="bw-cta__bar">
         <a href="mailto:rinmedia.xyz@gmail.com">rinmedia.xyz@gmail.com</a>
         <a className="bw-pill" href="/work">Case studies <span aria-hidden>↗</span></a>
