@@ -22,7 +22,12 @@
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
-/* Like the reference, the bar stays transparent: content scrolls under it */
+/* Clear at the top of the page; dark once scrolled so content never clashes with the logo */
+.rin-nav--scrolled {
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
 .rin-nav__brand {
   font-family: var(--font-display);
   font-size: 0.95rem;

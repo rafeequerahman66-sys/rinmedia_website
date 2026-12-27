@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Tweet } from 'react-tweet'
+import Post from '../components/Post'
 import PauseButton from '../components/PauseButton'
 
 const TWEET_IDS = [
@@ -25,6 +25,8 @@ const TWEET_IDS = [
   '2129244289729540137', // @dakshpixelup
   '2127353274747797575', // @vcatsindia
   '2130893034938335450', // @theboundlessvc
+  '2133839554285285401', // @vcatsindia
+  '2136061887523803352', // @dakshpixelup
 ]
 
 // Split across two rows that scroll in opposite directions
@@ -42,7 +44,7 @@ function MarqueeRow({ ids, direction }) {
           // The second copy only exists to make the loop seamless: inert keeps
           // its links out of the tab order and away from screen readers.
           <div className="rin-tweet" key={`${id}-${i}`} inert={i >= ids.length || undefined}>
-            <Tweet id={id} />
+            <Post id={id} />
           </div>
         ))}
       </div>

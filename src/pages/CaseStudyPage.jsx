@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
-import { Tweet } from 'react-tweet'
 import Footer from '../components/Footer'
+import Post from '../components/Post'
 import { CASE_STUDIES } from './caseStudies'
 
 const CALENDLY = 'https://calendly.com/rafeequerahman66/30min'
@@ -64,7 +64,7 @@ function Tweets({ ids, title }) {
       <h3 className="rin-case__h3">{title}</h3>
       <div className="rin-case__tweets">
         {ids.map((id) => (
-          <div className="rin-case__tweet" key={id}><Tweet id={id} /></div>
+          <div className="rin-case__tweet" key={id}><Post id={id} /></div>
         ))}
       </div>
     </div>

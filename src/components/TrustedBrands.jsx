@@ -29,20 +29,20 @@ export const ROW_ONE = [
   { src: '/brand-logos/vcluster.svg',      alt: 'vCluster',    s: 1.5, dark: true },
   { src: '/brand-logos/00-zo-house.svg',   alt: 'Zo House', dark: true },
   { src: '/brand-logos/else-play.webp',    alt: 'else/play',   s: 1.05 },
-  { src: '/brand-logos/the-climate-guys.webp', alt: 'The Climate Guys', s: 1.9 },
+  { src: '/brand-logos/the-climate-guys.webp', alt: 'The Climate Guys', s: 1.9, dark: true },
   { src: '/brand-logos/infinity.svg',      alt: 'Infinity',    s: 1.15 },
   { src: '/brand-logos/project-x.svg',     alt: 'Project X',   s: 0.85, label: 'Project X' },
 ]
 
 export const ROW_TWO = [
-  { src: '/brand-logos/venture-catalysts.webp',          alt: 'Venture Catalysts', s: 1.5 },
+  { src: '/brand-logos/venture-catalysts.webp',          alt: 'Venture Catalysts', s: 1.5, dark: true },
   { src: '/brand-logos/jarvislabs.webp',                 alt: 'Jarvislabs.ai',     s: 0.85 },
   { src: '/brand-logos/claude-community-bangalore.webp', alt: 'Claude Community Bangalore', s: 2.2, dark: true },
   { src: '/brand-logos/nova.svg',                        alt: 'Nova Residency', s: 1.25 },
   { src: '/brand-logos/sgl.webp',                        alt: 'SGL',          s: 1.2 },
   { src: '/brand-logos/flap.webp',                       alt: 'FLAP',         s: 0.95 },
   { src: '/brand-logos/boundless-vc.webp',               alt: 'Boundless VC', s: 0.95, dark: true },
-  { src: '/brand-logos/mudrex.webp',                     alt: 'Mudrex' },
+  { src: '/brand-logos/mudrex.webp',                     alt: 'Mudrex', dark: true },
   { src: '/brand-logos/together-fund.svg',               alt: 'Together Fund' },
   { src: '/brand-logos/pizza-dao.webp',                  alt: 'Pizza DAO',    s: 0.85 },
   { src: '/brand-logos/web3-kerala.webp',                alt: 'Web3 Kerala',  s: 1.3 },
@@ -51,6 +51,8 @@ export const ROW_TWO = [
   { src: '/brand-logos/indian-angel-network.webp',      alt: 'Indian Angel Network', s: 1.6, dark: true },
   { src: '/brand-logos/know-shubhangi.webp',            alt: 'knowShubhangi', s: 0.85 },
   { src: '/brand-logos/pixelup-labs.webp',              alt: 'Pixelup Labs', s: 1.15 },
+  { src: '/brand-logos/paper-plane.webp',               alt: 'Paper Plane', s: 1.7 },
+  { src: '/brand-logos/builders-den.webp',              alt: 'Builders Den', s: 0.8 },
 ]
 
 function LogoGroup({ logos, hidden }) {

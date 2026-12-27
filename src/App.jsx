@@ -4,9 +4,11 @@ import LegalPage from './pages/LegalPage'
 import { LEGAL_DOCS } from './pages/legalContent'
 import CaseStudyPage, { CaseStudyIndex } from './pages/CaseStudyPage'
 import { CASE_BY_PATH } from './pages/caseStudies'
+import NotFoundPage from './pages/NotFoundPage'
 
-// Minimal built-in router (no dependency). Vercel already rewrites
-// every path to index.html, so these client routes resolve on refresh too.
+// Minimal built-in router (no dependency). The build writes an HTML file for
+// every route (scripts/vite-plugin-route-html.js), so they resolve on refresh too.
+// A new route must also be added to src/pages/routes.js.
 export default function App() {
   const [path, setPath] = useState(window.location.pathname)
 
@@ -50,11 +52,12 @@ export default function App() {
     }
   }, [])
 
-  const doc = LEGAL_DOCS[path]
-  if (doc) return <LegalPage doc={doc} />
   const clean = path.replace(/\/+$/, '')
+  const doc = LEGAL_DOCS[clean]
+  if (doc) return <LegalPage doc={doc} />
   if (clean === '/work') return <CaseStudyIndex />
   const cs = CASE_BY_PATH[clean]
   if (cs) return <CaseStudyPage cs={cs} />
-  return <HomePage />
+  if (clean === '' || clean === '/index.html') return <HomePage />
+  return <NotFoundPage />
 }
