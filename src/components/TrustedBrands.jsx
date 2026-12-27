@@ -53,6 +53,7 @@ export const ROW_TWO = [
   { src: '/brand-logos/pixelup-labs.webp',              alt: 'Pixelup Labs', s: 1.15 },
   { src: '/brand-logos/paper-plane.webp',               alt: 'Paper Plane', s: 1.7 },
   { src: '/brand-logos/builders-den.webp',              alt: 'Builders Den', s: 0.8 },
+  { src: '/brand-logos/manus.webp',                     alt: 'Manus', s: 1.2 },
 ]
 
 function LogoGroup({ logos, hidden }) {
