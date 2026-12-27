@@ -14,7 +14,7 @@ const BLUE = new THREE.Color('#abd173')
 const MASCOT = '/models/directors-chair.glb'
 useGLTF.preload(MASCOT)
 // The showreel wall on the hero and closing screens, made by scripts/build-showreel.mjs
-const REEL = '/videos/showreel-v1'
+const REEL = '/videos/showreel-v3'
 // The chair's seat faces -x in the file: turn it to a three-quarter view toward the camera
 const FACE = Math.PI / 2 - 0.45
 
@@ -290,7 +290,7 @@ function flip(f) {
 // The closing screens stay dimmed so the white call to action reads over the showreel
 const CTA_DIM = new THREE.Color().setScalar(0.3)
 const PANEL_W = 3.3
-const PANEL_H = 6
+const PANEL_H = 5.625 // fits three 16:9 tiles, see scripts/build-showreel.mjs
 
 // The showreel: a still first, then the looping video once it plays. The file is only
 // fetched when the visitor starts scrolling, and it stops whenever the screens are out of view.
@@ -410,7 +410,7 @@ function Screens({ progressRef, variant, playing }) {
   }), [])
   const R = 22
   const step = (PANEL_W + 0.09) / R
-  const pos = hero ? [0, 4.1, -36] : [0, 3.1, -6]
+  const pos = hero ? [0, 3.91, -36] : [0, 2.91, -6]
   return (
     <group ref={group} position={pos}>
       {geos.map((geo, i) => {
