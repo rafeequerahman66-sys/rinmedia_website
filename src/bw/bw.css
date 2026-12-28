@@ -189,12 +189,11 @@
 }
 .bw-journey--static + .bw-clients { margin-top: 0; }
 .bw-journey--static + .bw-clients::before { display: none; }
-.bw-clients__rows { display: flex; flex-direction: column; gap: 2.2rem; max-width: 1100px; margin: 0 auto; }
+.bw-clients__rows { display: flex; flex-direction: column; gap: 2.2rem; max-width: 1130px; margin: 0 auto; }
 .bw-clients__row {
   list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
   gap: 1.6rem clamp(1.6rem, 3.2vw, 3rem);
 }
-.bw-clients__row:nth-child(2) { padding: 0 4%; }
 .bw-clients__row li { display: flex; align-items: center; gap: 0.4rem; }
 .bw-clients__row img {
   height: calc(26px * var(--s, 1)); max-width: 130px; width: auto; object-fit: contain;

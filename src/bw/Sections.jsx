@@ -10,7 +10,7 @@ const CALENDLY = 'https://calendly.com/rafeequerahman66/30min'
 // ---------- Our clients: title, then each visual line of logos, slides up from behind a mask
 export function Clients() {
   const all = [...ROW_ONE, ...ROW_TWO]
-  const rows = [all.slice(0, 11), all.slice(11, 23), all.slice(23)]
+  const rows = [all.slice(0, 11), all.slice(11, 25), all.slice(25)]
   const ref = useRef(null)
   const [shown, setShown] = useState(false)
 
