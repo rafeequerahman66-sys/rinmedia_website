@@ -8,10 +8,14 @@ const NAV_ITEMS = [
   { label: 'Case studies', href: '/work' },
 ]
 const CALENDLY = 'https://calendly.com/rafeequerahman66/30min'
-// In-page items scroll smoothly; page links ("/work") go through the router
-const itemHref = (it) => it.href ?? `#${it.id}`
 
-export default function Navbar({ lenisRef }) {
+// On the homepage, in-page items scroll smoothly. On other pages (home={false})
+// they are links to the homepage section and go through the router, like "/work".
+export default function Navbar({ lenisRef, home = true }) {
+  const itemHref = (it) => it.href ?? (home ? `#${it.id}` : `/#${it.id}`)
+  const onItem = (it) => (it.id && home ? (e) => scrollTo(it.id, e) : () => setOpen(false))
+  const current = (it) => (!home && it.href ? 'true' : undefined)
+
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const burgerRef = useRef(null)
@@ -78,14 +82,14 @@ export default function Navbar({ lenisRef }) {
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
           className={`rin-nav ${scrolled ? 'rin-nav--scrolled' : ''}`}
         >
-          <a className="rin-nav__brand" href="#hero" onClick={scrollToTop} aria-label="Rin Media, back to top">
+          <a className="rin-nav__brand" href={home ? '#hero' : '/'} onClick={home ? scrollToTop : undefined} aria-label={home ? 'Rin Media, back to top' : 'Rin Media, home'}>
             <span className="rin-nav__dot" />
             <span>Rin Media</span>
           </a>
 
           <div className="rin-nav__links">
             {NAV_ITEMS.map((it) => (
-              <a key={it.label} className="rin-nav__link" href={itemHref(it)} onClick={it.id ? (e) => scrollTo(it.id, e) : undefined}>
+              <a key={it.label} className="rin-nav__link" href={itemHref(it)} aria-current={current(it)} onClick={onItem(it)}>
                 {it.label}
               </a>
             ))}
@@ -144,7 +148,8 @@ export default function Navbar({ lenisRef }) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: 0.08 + i * 0.06 }}
-                onClick={it.id ? (e) => scrollTo(it.id, e) : () => setOpen(false)}
+                aria-current={current(it)}
+                onClick={onItem(it)}
                 style={{
                   textDecoration: 'none',
                   background: 'none',

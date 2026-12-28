@@ -56,7 +56,7 @@
   transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 .bw-btn:hover { box-shadow: 0 0 26px var(--accent); }
-.bw-btn--ghost { background: transparent; border: 1px solid var(--card-line); }
+.bw-btn--ghost { background: transparent; border: 1px solid var(--card-line); color: #fff; }
 .bw-btn--ghost:hover { border-color: var(--accent); box-shadow: none; }
 .rin-btn--lime { color: var(--ink); }
 .bw-btn:focus-visible, .bw-work__link:focus-visible, .bw-pill:focus-visible, .bw-cta__social a:focus-visible {
@@ -308,20 +308,8 @@ a.bw-work__link:hover .bw-work__more { text-decoration: underline; }
 /* Footer in the new type */
 .rin-footer { background: #000; }
 
-/* ---------- Case study pages: white logo tile, blue capsule dividers */
+/* ---------- Not found page */
 .rin-case__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem, 4.4vw, 3.4rem); letter-spacing: 0; }
-.rin-case h2, .rin-case__index h1 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0; }
-.rin-case__logo { background: #fff !important; border: 0 !important; box-shadow: none !important; border-radius: 22px; }
-.rin-case__logo img { filter: brightness(0) !important; }
-.rin-case__divider {
-  position: relative; color: #fff !important; font-family: var(--font-display); font-weight: 400;
-}
-.rin-case__divider::before, .rin-case__divider::after {
-  background: radial-gradient(closest-side, rgba(171, 209, 115, 0.9), rgba(171, 209, 115, 0)) !important;
-  height: 26px !important; border-radius: 999px; filter: blur(6px);
-}
-.rin-case__list li { border-left-color: var(--accent) !important; }
-.rin-case__card:hover { border-color: var(--accent) !important; }
 
 /* ---------- Responsive */
 /* Tablets: same pinned three-column layout, scaled up so text stays readable */

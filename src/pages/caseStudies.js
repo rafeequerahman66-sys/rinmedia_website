@@ -1,21 +1,199 @@
 // Case studies shown at /work and /work/<slug>.
 //
-// Everything here comes from material already on the site: the event photos in
-// /public/images/trust, the client posts on X in the testimonials marquee, and a
-// plain public description of each client. No numbers have been invented.
+// Everything here comes from the films and photos themselves (titles, lower
+// thirds and end cards), the client posts on X, and a plain public description
+// of each client. No numbers have been invented.
 //
-// To fill in a case study, add any of these optional fields to a project (or
-// to the case itself) and the page shows the matching section automatically:
-//   objective: 'One paragraph on what the client needed.'
-//   approach:  ['What we did, one item per line', '…']
-//   stats:     [{ value: '200K+', label: 'Views on X' }, …]
-//   video:     'https://www.youtube.com/embed/<id>'   (an embeddable URL)
+//   kind:   'event' or 'film', used by the filter on /work
+//   accent: the case's own colour, also used on the homepage cards
+//   logo:   for a single client only, shown in white above its name
+//   film:   { length, moments: [{ t, label, zoom }] }. The film, its hover
+//           preview and the stills are made by scripts/build-case-films.mjs and
+//           named after the slug. They are cached for a year, so a changed film
+//           needs a new slug or file name.
 
 const P = '/images/trust/'
+const cover = (slug) => `/images/work/${slug}-cover.jpg`
+
+// Silent reels at the foot of /work
+export const REELS = [
+  { slug: 'builder-events', title: 'Builder events', length: '0:45', src: '/videos/builder-events-720.mp4', still: 11.8, zoom: 1.21,
+    text: 'Hackathons, demo days and community nights in Bangalore, cut into one reel.' },
+  { slug: 'founder-stories', title: 'Founder stories', length: '0:38', src: '/videos/founder-stories-720.mp4', still: 2.9,
+    text: 'Founders talking about what they build and why, filmed and edited by us.' },
+]
 
 export const CASE_STUDIES = [
   {
+    slug: 'slushd-bangalore',
+    client: 'Headstart',
+    title: 'Bangalore Slush’D',
+    kind: 'event',
+    accent: '#3fd6b0',
+    where: 'Atlantis, Bengaluru',
+    intro:
+      'Bangalore Slush’D is a startup event powered by Headstart. The 2025 edition brought founders, investors ' +
+      'and speakers together for talks, panels and an after-party.',
+    tags: ['Aftermovie', 'Speaker interviews'],
+    cover: cover('slushd-bangalore'),
+    story:
+      'One film carries the whole day, from the doors opening to the disco ball. Interviews with speakers run ' +
+      'between the stage sessions, so you hear what the day was about as well as see it.',
+    film: {
+      length: '4:24', coverAt: 211,
+      moments: [
+        { t: 2, label: 'Doors open' },
+        { t: 20, label: 'Show of hands' },
+        { t: 96, label: 'Speaker interviews' },
+        { t: 100, label: 'The deeptech panel' },
+        { t: 211, label: 'Everyone on stage' },
+        { t: 246, label: 'After-party' },
+      ],
+    },
+  },
+  {
+    slug: 'builders-den',
+    client: 'Builders Den',
+    title: 'Build solo, don’t build alone',
+    kind: 'film',
+    accent: '#6f8cff',
+    logo: '/brand-logos/builders-den.webp',
+    where: 'Bangalore',
+    intro:
+      'Builders Den is a 90-day cohort in Bangalore for solo founders. There is no equity and no demo day, ' +
+      'just a shared goal of $1K in monthly recurring revenue.',
+    tags: ['Launch film', 'Motion graphics'],
+    cover: cover('builders-den'),
+    story:
+      'The film opens as a support group for people who can’t stop building. Each confession cuts to an absurd ' +
+      'scene, such as a duck factory or an empty stadium, before the founders step in and explain the cohort.',
+    film: {
+      length: '1:57', coverAt: 28.5,
+      moments: [
+        { t: 5, label: 'The solo builders assembly' },
+        { t: 16.3, label: 'The duck factory' },
+        { t: 28.5, label: 'The furnace' },
+        { t: 41, label: 'The empty stadium' },
+        { t: 52, label: 'The founders step in' },
+        { t: 112, label: 'The offer' },
+      ],
+    },
+  },
+  {
+    slug: 'surgepay',
+    client: 'SurgePay',
+    title: 'SurgePay',
+    kind: 'film',
+    accent: '#35d96b',
+    intro: 'SurgePay sends money from the US to India, from inside a WhatsApp chat.',
+    tags: ['Ad film', 'Product screens'],
+    cover: cover('surgepay'),
+    story:
+      'The ad starts with people in India waiting: a traveller stranded at night, a family in Kerala, a woman in ' +
+      'Rajasthan. Someone in the US sends money from a chat, and each story gets its happy ending.',
+    film: {
+      length: '0:47', coverAt: 34,
+      moments: [
+        { t: 1, label: 'Stranded at night' },
+        { t: 11.5, label: 'Waiting in Kerala' },
+        { t: 21, label: 'San Francisco' },
+        { t: 23, label: 'Paying in a chat' },
+        { t: 34, label: 'Tickets booked' },
+        { t: 36, label: 'Los Angeles to Rajasthan' },
+      ],
+    },
+  },
+  {
+    slug: 'nova-residency',
+    kind: 'event',
+    accent: '#4fe3c1',
+    where: 'Zo House Whitefield, Bangalore',
+    client: 'Nova Residency',
+    title: 'Nova Residency',
+    logo: '/brand-logos/nova.svg',
+    logoScale: 1.2,
+    intro:
+      'Nova Residency is a founder residency powered by Zo House Whitefield. Cohort 0 ran from launch day to demo day.',
+    tags: ['Aftermovie', 'Launch day coverage'],
+    cover: P + 'Nova Residency - Launch day (14).jpg',
+    story:
+      'The film moves between the pitches and the people. The founders’ own words land on screen as they say ' +
+      'them, and the night closes on the cohort and its partners.',
+    film: {
+      length: '1:05', coverAt: 9.5,
+      moments: [
+        { t: 0.6, label: 'Welcome to demo day' },
+        { t: 9.5, label: 'The cohort' },
+        { t: 12, label: 'A score out of 10' },
+        { t: 27, label: 'Founders pitch', zoom: 1.27 },
+        { t: 32, label: 'The room listens', zoom: 1.27 },
+        { t: 50, label: 'Thank you' },
+      ],
+    },
+    projects: [
+      {
+        title: 'Cohort 0, from launch day to demo day',
+        summary: 'The first cohort of Nova Residency, from the launch day to the demo day that closed it.',
+        photos: [{ src: P + 'Nova Residency - Launch day (14).jpg', alt: 'Nova Residency launch day' }],
+        tweets: ['2064352315453386874', '2067637330090119333'],
+      },
+    ],
+  },
+  {
+    slug: 'physical-ai-showcase',
+    client: 'Toshiba × nasscom × IAN Group',
+    title: 'Physical AI Showcase',
+    kind: 'event',
+    accent: '#ff5a5f',
+    intro:
+      'A day on AI that works in the physical world, with Toshiba, the nasscom Center of Excellence for IoT and AI, and IAN Group.',
+    tags: ['Aftermovie', 'Panel coverage'],
+    cover: cover('physical-ai-showcase'),
+    story:
+      'The film goes from the demo tables to the stage. Startups show their hardware first, then the speakers ' +
+      'explain, with captions, how machines sense, decide and act.',
+    film: {
+      length: '1:45', coverAt: 78,
+      moments: [
+        { t: 7, label: 'Startup demos' },
+        { t: 20, label: 'On the demo table' },
+        { t: 31, label: 'Sense, decide, act' },
+        { t: 46, label: 'The panel' },
+        { t: 78, label: 'Questions from the floor' },
+        { t: 99, label: 'The speakers' },
+      ],
+    },
+  },
+  {
+    slug: 'buidl-ctc-ideathon',
+    client: 'Fluxor × Creditcoin',
+    title: 'BUIDL CTC Ideathon',
+    kind: 'event',
+    accent: '#2fbf71',
+    where: 'Zo House, Bangalore',
+    intro: 'BUIDL CTC is an ideathon by Fluxor and Creditcoin, where teams take an idea from first sketch to pitch.',
+    tags: ['Aftermovie', 'Event coverage'],
+    cover: cover('buidl-ctc-ideathon'),
+    story:
+      'We followed the teams through the ideathon: the opening session, laptops on every table and the floor, ' +
+      'a pizza break, the pitches and the group photo at the end.',
+    film: {
+      length: '1:06', coverAt: 9.5, coverZoom: 1.21,
+      moments: [
+        { t: 1.6, label: 'The venue', zoom: 1.21 },
+        { t: 9.5, label: 'Teams at work', zoom: 1.21 },
+        { t: 17.8, label: 'Opening session', zoom: 1.21 },
+        { t: 22.5, label: 'Pizza break', zoom: 1.21 },
+        { t: 41.5, label: 'The pitches', zoom: 1.21 },
+        { t: 60.8, label: 'Group photo', zoom: 1.21 },
+      ],
+    },
+  },
+  {
     slug: 'monad',
+    kind: 'event',
+    accent: '#9d8cff',
+    where: 'Bangalore, Pune',
     client: 'Monad',
     title: 'Monad Blitz',
     logo: '/brand-logos/monad.svg',
@@ -41,7 +219,59 @@ export const CASE_STUDIES = [
     ],
   },
   {
+    slug: 'pixelup-labs',
+    client: 'Pixelup Labs',
+    title: 'Pixelup showreel',
+    kind: 'film',
+    accent: '#ff4d57',
+    logo: '/brand-logos/pixelup-labs.webp',
+    intro: 'Pixelup Labs is a design studio. Its showreel puts four of its brand projects into 38 seconds.',
+    tags: ['Showreel', 'Motion design'],
+    cover: cover('pixelup-labs'),
+    story:
+      'Pixelup’s identity work for Crossword, Sully AI, Replay and Bland, set in motion. Every brand keeps its ' +
+      'own colour and pace, and logos, posters and billboards flow into each other without a hard stop.',
+    film: {
+      length: '0:38', coverAt: 3.5,
+      moments: [
+        { t: 3.5, label: 'Crossword' },
+        { t: 8.2, label: 'Sully AI' },
+        { t: 18.5, label: 'Sully AI posters' },
+        { t: 27.6, label: 'Replay' },
+        { t: 31.8, label: 'Bland' },
+        { t: 33.2, label: 'Bland posters' },
+      ],
+    },
+  },
+  {
+    slug: 'searchive',
+    client: 'Searchive',
+    title: 'Searchive',
+    kind: 'film',
+    accent: '#b5dc4a',
+    intro: 'Searchive is a hiring tool that finds candidates who fit the role and are ready to move.',
+    tags: ['Product demo', '2D animation'],
+    cover: cover('searchive'),
+    story:
+      'A one-minute animated demo that explains the product without a single screen recording: files go in, ' +
+      'the search runs, and a shortlist comes out.',
+    film: {
+      length: '1:00', coverAt: 32,
+      moments: [
+        { t: 4.2, label: 'The logo' },
+        { t: 6.5, label: 'Files go in' },
+        { t: 28, label: 'The search' },
+        { t: 32, label: 'The right match' },
+        { t: 47, label: 'The shortlist' },
+        { t: 58, label: 'Where to go next' },
+      ],
+    },
+  },
+  {
     slug: 'zo-house',
+    kind: 'event',
+    accent: '#ff7a45',
+    where: 'Bangalore',
     client: 'Zo House',
     title: 'Zo House',
     logo: '/brand-logos/00-zo-house.svg',
@@ -69,26 +299,9 @@ export const CASE_STUDIES = [
     ],
   },
   {
-    slug: 'nova-residency',
-    client: 'Nova Residency',
-    title: 'Nova Residency',
-    logo: '/brand-logos/nova.svg',
-    logoScale: 1.2,
-    intro:
-      'Nova Residency is a founder residency powered by Zo House Whitefield. Cohort 0 ran from launch day to demo day.',
-    tags: ['Launch day', 'Demo day', 'Residency', 'Bangalore'],
-    cover: P + 'Nova Residency - Launch day (14).jpg',
-    projects: [
-      {
-        title: 'Cohort 0, from launch day to demo day',
-        summary: 'The first cohort of Nova Residency, from the launch day to the demo day that closed it.',
-        photos: [{ src: P + 'Nova Residency - Launch day (14).jpg', alt: 'Nova Residency launch day' }],
-        tweets: ['2064352315453386874', '2067637330090119333'],
-      },
-    ],
-  },
-  {
     slug: 'bybit',
+    kind: 'event',
+    accent: '#f7a600',
     client: 'Bybit',
     title: 'Bybit',
     logo: '/brand-logos/bybit.webp',
@@ -116,6 +329,8 @@ export const CASE_STUDIES = [
   },
   {
     slug: 'consumer-ai-breakout',
+    kind: 'event',
+    accent: '#5aa9ff',
     client: 'Boundless VC',
     title: 'Consumer AI Breakout',
     logo: '/brand-logos/boundless-vc.webp',
@@ -139,10 +354,10 @@ export const CASE_STUDIES = [
   },
   {
     slug: 'ai-infra-day',
+    kind: 'event',
+    accent: '#ff5c8a',
     client: 'SGL × Sarvam × Hugging Face',
     title: 'AI Infra Day',
-    logo: '/brand-logos/sgl.webp',
-    logoScale: 1.2,
     intro: 'AI Infra Day brought together SGL, Sarvam and Hugging Face for a day on the infrastructure behind AI.',
     tags: ['Conference', 'Event photography', 'AI'],
     cover: P + '_DSC2101.jpg',

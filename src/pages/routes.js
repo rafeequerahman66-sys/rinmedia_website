@@ -8,7 +8,7 @@ export const ROUTES = [
   {
     path: '/work',
     title: 'Case studies | Rin Media',
-    description: 'Hackathons, demo days, launches and founder sessions we’ve covered for startups, protocols and tech communities.',
+    description: 'Aftermovies, launch films and ads we’ve made for startups, protocols and tech communities.',
   },
   ...CASE_STUDIES.map((cs) => ({
     path: `/work/${cs.slug}`,

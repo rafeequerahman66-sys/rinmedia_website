@@ -41,6 +41,8 @@ export default function App() {
           else window.scrollTo(0, 0)
         } else {
           window.scrollTo(0, 0)
+          // Keyboard and screen reader users start at the new page's title
+          if (changingPage) document.querySelector('main h1[tabindex]')?.focus({ preventScroll: true })
         }
       })
     }

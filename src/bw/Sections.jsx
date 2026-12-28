@@ -53,14 +53,7 @@ export function Clients() {
 }
 
 // ---------- Our signature work: sticky cards that stack as you scroll
-const ACCENTS = {
-  monad: '#9d8cff',
-  'zo-house': '#ff7a45',
-  'nova-residency': '#4fe3c1',
-  bybit: '#f7a600',
-  'consumer-ai-breakout': '#5aa9ff',
-  'ai-infra-day': '#ff5c8a',
-}
+const HOME_CASES = ['monad', 'zo-house', 'nova-residency', 'bybit', 'consumer-ai-breakout', 'ai-infra-day']
 
 const REELS = [
   {
@@ -128,10 +121,10 @@ function WorkCard({ item, index }) {
 
 export function SignatureWork() {
   const items = [
-    ...CASE_STUDIES.map((c) => ({
+    ...HOME_CASES.map((slug) => CASE_STUDIES.find((c) => c.slug === slug)).map((c) => ({
       key: c.slug,
       client: c.title === c.client ? c.client : `${c.title}`,
-      accent: ACCENTS[c.slug],
+      accent: c.accent,
       cover: c.cover,
       alt: `${c.title} event photo`,
       desc: c.intro,
