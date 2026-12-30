@@ -7,7 +7,9 @@
 //   kind:   'event' or 'film', used by the filter on /work
 //   accent: the case's own colour, also used on the homepage cards
 //   logo:   for a single client only, shown in white above its name
-//   film:   { length, moments: [{ t, label, zoom }] }. The film, its hover
+//   film:   { length, moments: [{ t, label, zoom, y }] }. zoom and y (0 top, 1 bottom)
+//           frame the 16:9 stills. ratio: '4:3' for a 4:3 film. more: further films of
+//           the same series, named <slug>-2, <slug>-3. The film, its hover
 //           preview and the stills are made by scripts/build-case-films.mjs and
 //           named after the slug. They are cached for a year, so a changed film
 //           needs a new slug or file name.
@@ -76,6 +78,67 @@ export const CASE_STUDIES = [
         { t: 41, label: 'The empty stadium' },
         { t: 52, label: 'The founders step in' },
         { t: 112, label: 'The offer' },
+      ],
+    },
+  },
+  {
+    slug: 'paper-plane-mural',
+    client: 'Paper Plane',
+    title: 'The 108 ft wall',
+    kind: 'film',
+    accent: '#ffd60a',
+    logo: '/brand-logos/paper-plane.webp',
+    logoScale: 1.4,
+    intro:
+      'Paper Plane is turning a wall 108 ft high and close to 250 ft wide into a mural. It is one of the biggest ' +
+      'walls the team has ever painted.',
+    tags: ['Mural film', 'On-site coverage'],
+    cover: cover('paper-plane-mural'),
+    story:
+      'The first reel covers the days before the paint goes on: planning, ropes, harnesses and a crew working ' +
+      'high above the street. It ends with a blank white wall and the line “the transformation begins”.',
+    film: {
+      length: '0:55', ratio: '4:3', coverAt: 5.8, coverY: 0,
+      moments: [
+        { t: 5.8, label: '108 ft high', y: 0 },
+        { t: 11.3, label: 'Planning the wall', y: 0.2 },
+        { t: 14.4, label: 'The crew', y: 0.3 },
+        { t: 28.2, label: 'Ropes and rigging', y: 0.8 },
+        { t: 38.5, label: 'Working at height', y: 0.6 },
+        { t: 40.4, label: 'The canvas is ready' },
+      ],
+    },
+  },
+  {
+    slug: 'infinity-os',
+    client: 'Project X',
+    title: 'Infinity OS',
+    kind: 'film',
+    accent: '#00d49f',
+    logo: '/brand-logos/project-x.svg',
+    intro:
+      'Infinity OS is a cloud operating system by Project X, a Y Combinator company. It runs heavy applications ' +
+      'in the browser, for people and AI agents alike.',
+    tags: ['Founder personal branding', 'Motion graphics'],
+    cover: cover('infinity-os'),
+    story:
+      'A series of three reels that puts the founder, Rounak, in front of the product. In this one he tells how ' +
+      'an idea he had worked on for four years stopped being relevant just after YC, and what he built instead.',
+    film: {
+      length: '1:35', ratio: '4:3', coverAt: 1.2, coverY: 0.3,
+      moments: [
+        { t: 0.6, label: 'Funded by YC', y: 0.3 },
+        { t: 10.7, label: 'Four years on one idea', y: 0.6 },
+        { t: 38.2, label: 'Agents need computers too', y: 0.6 },
+        { t: 46.4, label: 'The trouble with sandboxes', y: 0.6 },
+        { t: 66.4, label: 'People and agents, together', y: 0.3 },
+        { t: 73.8, label: 'Equal citizens', y: 0.7 },
+      ],
+      more: [
+        { slug: 'infinity-os-2', title: 'From IIT Bombay to Y Combinator', length: '1:22', src: '/videos/work/infinity-os-2.mp4', still: 1, ratio: '4:3',
+          text: 'Rounak’s own story: a small town in India, research at IIT Bombay, and the operating system he left it to build.' },
+        { slug: 'infinity-os-3', title: 'Why sandboxes fall short', length: '1:19', src: '/videos/work/infinity-os-3.mp4', still: 0.8, ratio: '4:3',
+          text: 'What AI agents need to do real work in real applications, with the product shown on screen.' },
       ],
     },
   },

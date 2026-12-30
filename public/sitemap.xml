@@ -21,6 +21,16 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.rinmedia.xyz/work/paper-plane-mural</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.rinmedia.xyz/work/infinity-os</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.rinmedia.xyz/work/surgepay</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

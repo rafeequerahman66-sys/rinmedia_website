@@ -35,9 +35,9 @@ function PlayIcon() {
 }
 
 // Nothing downloads until the visitor presses play; after that the browser's own controls take over.
-function Film({ src, poster, title, length, videoRef, started, onStart }) {
+function Film({ src, poster, title, length, ratio, videoRef, started, onStart }) {
   return (
-    <div className="cs-film">
+    <div className={`cs-film${ratio === '4:3' ? ' cs-film--4x3' : ''}`}>
       <video ref={videoRef} src={src} poster={poster} preload="none" playsInline
         controls={started} tabIndex={started ? 0 : -1} aria-label={`${title} film`} />
       {!started && (
@@ -71,7 +71,7 @@ function useFilm() {
 const FILTERS = [
   { key: 'all', label: 'All' },
   { key: 'event', label: 'Events' },
-  { key: 'film', label: 'Launch films and ads' },
+  { key: 'film', label: 'Films and ads' },
 ]
 
 function Card({ cs, wide, level: H = 'h2' }) {
@@ -107,7 +107,7 @@ function ReelBlock({ reel }) {
   const film = useFilm()
   return (
     <li className="cs-reel">
-      <Film {...film} src={reel.src} poster={`${STILLS}${reel.slug}-cover.jpg`} title={reel.title} length={reel.length} />
+      <Film {...film} src={reel.src} poster={`${STILLS}${reel.slug}-cover.jpg`} title={reel.title} length={reel.length} ratio={reel.ratio} />
       <h3 className="cs-reel__title">{reel.title}</h3>
       <p>{reel.text}</p>
     </li>
@@ -228,7 +228,8 @@ function CaseStudy({ cs }) {
 
         <div className="cs-stage" ref={stage}>
           {cs.film
-            ? <Film {...film} src={`${FILMS}${cs.slug}.mp4`} poster={`${STILLS}${cs.slug}-cover.jpg`} title={cs.title} length={cs.film.length} />
+            ? <Film {...film} src={`${FILMS}${cs.slug}.mp4`} poster={`${STILLS}${cs.slug}-${cs.film.ratio ? 'poster' : 'cover'}.jpg`}
+                title={cs.title} length={cs.film.length} ratio={cs.film.ratio} />
             : <img className="cs-stage__img" src={cs.cover} alt={coverAlt} />}
         </div>
 
@@ -254,6 +255,13 @@ function CaseStudy({ cs }) {
                 </li>
               ))}
             </ol>
+          </section>
+        )}
+
+        {cs.film?.more && (
+          <section className="cs-section" aria-labelledby="more-films">
+            <h2 className="cs-h2" id="more-films">More from the series</h2>
+            <ul className="cs-reels">{cs.film.more.map((r) => <ReelBlock key={r.slug} reel={r} />)}</ul>
           </section>
         )}
 

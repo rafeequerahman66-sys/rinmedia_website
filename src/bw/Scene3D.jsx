@@ -14,7 +14,7 @@ const BLUE = new THREE.Color('#abd173')
 const MASCOT = '/models/directors-chair.glb'
 useGLTF.preload(MASCOT)
 // The showreel wall on the hero and closing screens, made by scripts/build-showreel.mjs
-const REEL = '/videos/showreel-v3'
+const REEL = '/videos/showreel-v4'
 // The chair's seat faces -x in the file: turn it to a three-quarter view toward the camera
 const FACE = Math.PI / 2 - 0.45
 
