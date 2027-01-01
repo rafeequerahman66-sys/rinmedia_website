@@ -262,9 +262,9 @@ a.bw-work__link:hover .bw-work__more { text-decoration: underline; }
 .bw-svc__card h3 { font: 500 calc(1.5 * var(--u))/1.2 var(--font-body); margin-bottom: calc(1.25 * var(--u)); }
 .bw-svc__card p { color: #757575; font-size: calc(1.04 * var(--u)); line-height: 1.48; max-width: calc(15.5 * var(--u)); }
 
-/* Subscription */
-.bw-sub__steps { list-style: none; max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.bw-sub__n { display: block; font-size: 0.72rem; color: var(--accent); margin-bottom: 2.2rem; }
+/* How we work + subscription */
+.bw-sub__steps { list-style: none; max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.bw-sub__n { display: block; font-size: 0.72rem; color: var(--accent); margin-bottom: 1.4rem; }
 .bw-sub__incl {
   max-width: 1040px; margin: 4rem auto 0; display: grid; grid-template-columns: 1fr 1.3fr; gap: 2.5rem; align-items: start;
   scroll-margin-top: 90px;
@@ -334,8 +334,11 @@ a.bw-work__link:hover .bw-work__more { text-decoration: underline; }
   .bw-work__title { position: static; }
   .bw-work__card { top: 72px; }
   .bw-work__facts { padding-top: 0.8rem; grid-template-columns: 1fr 1fr; }
-  .bw-sub__steps, .bw-sub__incl { grid-template-columns: 1fr; }
+  .bw-sub__incl { grid-template-columns: 1fr; }
   .bw-stats dl { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .bw-sub__steps { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
   .bw-journey { height: 620vh; }

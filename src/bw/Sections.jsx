@@ -266,25 +266,26 @@ export function Services() {
   )
 }
 
-// ---------- Subscription (Rin's model) in the same card language
+// ---------- How we work (study, strategy, content, distribution), then the subscription it runs on
 const STEPS = [
-  { title: 'Subscribe', text: 'Pay one monthly fee, then send us as many requests as you like. No quote per project.' },
-  { title: 'We shoot and edit', text: 'We pick up each request in order and send you a first cut within a few days.' },
-  { title: 'You review', text: 'Ask for changes as many times as you need until the cut is right.' },
+  { title: 'We study your company', text: 'We start with your product, your audience and your market, so we understand what you do before we suggest anything.' },
+  { title: 'We build the strategy', text: 'You get a marketing strategy and content ideas made for your company: what to say, who to say it to and where.' },
+  { title: 'We make the content', text: 'Launch films, product explainers, founder videos and event content, all filmed and edited by our team.' },
+  { title: 'We help you distribute it', text: 'We shape each piece for the platforms your audience uses, so it keeps reaching people after launch day.' },
 ]
 const INCLUDED = [
-  { title: 'A queue, not a quote', text: 'Add requests whenever you need them. We work through them one at a time, in order.' },
-  { title: 'The same senior team', text: 'The people who film your first event also edit your tenth, so nothing gets lost in handover.' },
-  { title: 'Shoot and edit in-house', text: 'Filming, editing and motion graphics all happen with us, not across separate vendors.' },
+  { title: 'Ideas, not just edits', text: 'You don’t need to arrive with a brief. We bring content ideas based on what we learn about your company.' },
+  { title: 'We know the tech world', text: 'We work with startups, VCs and tech communities, so you spend less time explaining your product and your audience.' },
+  { title: 'One team, start to finish', text: 'The people who plan your strategy also film and edit your content, so nothing gets lost in handover.' },
 ]
 
 export function Subscription() {
   return (
     <section id="how" className="bw-section bw-sub">
-      <h2 className="bw-h2">How the subscription works</h2>
+      <h2 className="bw-h2">How we work</h2>
       <p className="bw-lead">
-        Instead of quoting every video separately, we work on a monthly subscription. You keep a
-        queue of requests, and the same team films, edits and delivers them.
+        We work with tech startups, VCs, tech communities and tech companies. We get to know your
+        company or product first, then plan, make and distribute the content it needs.
       </p>
       <ol className="bw-sub__steps">
         {STEPS.map((s, i) => (
@@ -297,10 +298,11 @@ export function Subscription() {
       </ol>
       <div id="subscription" className="bw-sub__incl">
         <div>
-          <h3 className="bw-h3">What’s included</h3>
+          <h3 className="bw-h3">One monthly subscription</h3>
           <p>
-            One monthly fee covers production, editing, motion graphics and content strategy.
-            Pricing depends on how much you need each month, so we agree it on a call.
+            One monthly fee covers strategy, content ideas, filming, editing and motion graphics.
+            Send requests whenever you need them, and we work through them in order. Pricing
+            depends on how much you need each month, so we agree it on a call.
           </p>
           <a className="bw-btn" href={CALENDLY} target="_blank" rel="noreferrer">Ask about pricing</a>
         </div>

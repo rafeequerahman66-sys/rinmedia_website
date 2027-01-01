@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 const NAV_ITEMS = [
   { label: 'Services', id: 'capabilities' },
   { label: 'Our work', id: 'works' },
-  { label: 'Subscription', id: 'how' },
+  { label: 'How we work', id: 'how' },
   { label: 'Case studies', href: '/work' },
 ]
 const CALENDLY = 'https://calendly.com/rafeequerahman66/30min'
