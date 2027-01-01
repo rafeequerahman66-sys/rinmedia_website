@@ -200,6 +200,12 @@
 }
 .bw-clients__row li > span { display: flex; align-items: center; gap: 0.4rem; }
 .bw-clients__row li > span > span { font: 600 0.9rem var(--font-body); }
+/* Point at a logo: it brightens, the rest fade. The short delay on the way back stops flicker between logos. */
+.bw-clients__row li { transition: opacity 0.3s ease-out 0.08s, filter 0.3s ease-out 0.08s; }
+@media (hover: hover) {
+  .bw-clients__rows:has(li:hover) li { opacity: 0.25; transition-delay: 0s; }
+  .bw-clients__rows:has(li:hover) li:hover { opacity: 1; filter: brightness(1.25); }
+}
 /* Mask reveal: content rises from below its own line box */
 .bw-mask { overflow: hidden; padding-block: 0.12em; }
 .bw-mask > span { display: inline-block; transform: translateY(115%); transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s); }
