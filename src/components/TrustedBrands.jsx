@@ -55,6 +55,7 @@ export const ROW_TWO = [
   { src: '/brand-logos/builders-den.webp',              alt: 'Builders Den', s: 0.8 },
   { src: '/brand-logos/manus.webp',                     alt: 'Manus', s: 1.2 },
   { src: '/brand-logos/fluxor.webp',                    alt: 'Fluxor', s: 1.2 },
+  { src: '/brand-logos/surgepay.webp',                  alt: 'SurgePay', s: 1.05, dark: true },
 ]
 
 function LogoGroup({ logos, hidden }) {
